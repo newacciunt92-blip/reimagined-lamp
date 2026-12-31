@@ -1,13 +1,14 @@
-name: Build PhotoGuard APK
+
+name: Criar APK do PhotoGuard
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main, master]
+    branches: [main, principal]
 
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Baixar projeto
         uses: actions/checkout@v4
@@ -18,7 +19,7 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-          - name: Preparar Android SDK
+      - name: Preparar Android SDK
         uses: android-actions/setup-android@v4
 
       - name: Instalar Android SDK
@@ -27,17 +28,12 @@ jobs:
             "platform-tools" \
             "platforms;android-35" \
             "build-tools;35.0.0"
-        
-
-    
 
       - name: Extrair projeto
         run: unzip -q PhotoGuard-Android-Starter.zip -d extracted
 
       - name: Configurar Gradle
         uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.9'
 
       - name: Compilar APK
         run: |
