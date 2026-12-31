@@ -29,8 +29,7 @@ jobs:
             "build-tools;35.0.0"
         
 
-      - name: Instalar Android SDK
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+    
 
       - name: Extrair projeto
         run: unzip -q PhotoGuard-Android-Starter.zip -d extracted
